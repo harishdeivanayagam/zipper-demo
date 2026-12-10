@@ -6,6 +6,8 @@ description = "Demo application for the zipper web framework: todos, dashboard, 
 license = "MIT"
 repository = "https://github.com/harishdeivanayagam/zipper-demo"
 
+[workspace]
+
 [dependencies]
 zipper = "0.1.0"
 lumnia = "0.1.0"
