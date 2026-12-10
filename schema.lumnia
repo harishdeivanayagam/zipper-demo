@@ -1,0 +1,16 @@
+// Lumina schema — edit this file, then run (from example-app/):
+//   lumnia generate --name <name>   to create a migration
+//   lumnia migrate --up             to apply it
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./todos.db"
+}
+
+model Todo {
+  id    Int    @id @default(autoincrement())
+  title String
+  done  Boolean @default(false)
+
+  @@map("todos")
+}

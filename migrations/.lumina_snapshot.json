@@ -1,0 +1,31 @@
+{
+  "enums": [],
+  "models": [
+    {
+      "name": "Todo",
+      "table": "todos",
+      "columns": [
+        {
+          "name": "id",
+          "ty": "Int",
+          "list": false,
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "ty": "String",
+          "list": false,
+          "nullable": false
+        },
+        {
+          "name": "done",
+          "ty": "Boolean",
+          "list": false,
+          "nullable": false
+        }
+      ],
+      "indexes": [],
+      "rls": []
+    }
+  ]
+}

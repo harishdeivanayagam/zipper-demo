@@ -1,0 +1,275 @@
+/* Global stylesheet — served at /zk/global.css and linked on every page.
+   Edit and refresh; no rebuild needed. */
+
+/* ------------------------------------------------------------------ */
+/* Monial project design language, applied through this file only:     */
+/* sharp corners (--radius: 0), neutral gray base palette, Geist,      */
+/* soft glassy borders in dark mode.                                   */
+/* ------------------------------------------------------------------ */
+
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800&display=swap');
+
+body {
+  font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Monial brand accent (logo mark) */
+:root {
+  --zk-accent: #ae35ff;
+  --m-background: oklch(1 0 0);
+  --m-foreground: oklch(0.145 0 0);
+  --m-card: oklch(1 0 0);
+  --m-primary: oklch(0.205 0 0);
+  --m-primary-foreground: oklch(0.985 0 0);
+  --m-muted: oklch(0.97 0 0);
+  --m-muted-foreground: oklch(0.556 0 0);
+  --m-border: oklch(0.922 0 0);
+  --m-ring: oklch(0.708 0 0);
+}
+
+/* zipper::ui card() emits p-6, which the framework stylesheet never defined */
+html .p-6 { padding: 24px; }
+html .py-2 { padding-top: 8px; padding-bottom: 8px; }
+html .border-b { border-bottom-width: 1px; }
+
+.dark {
+  color-scheme: dark;
+  --m-background: oklch(0.145 0 0);
+  --m-foreground: oklch(0.985 0 0);
+  --m-card: oklch(0.205 0 0);
+  --m-primary: oklch(0.922 0 0);
+  --m-primary-foreground: oklch(0.205 0 0);
+  --m-muted: oklch(0.269 0 0);
+  --m-muted-foreground: oklch(0.708 0 0);
+  --m-border: oklch(1 0 0 / 18%);
+  --m-ring: oklch(0.556 0 0);
+}
+
+/* Re-map zipper's slate tokens onto Monial's neutral base palette.
+   (html:root / html.dark outrank the later-loaded styles.css selectors) */
+html:root {
+  --slate-50: #fafafa;
+  --slate-100: #f5f5f5;
+  --slate-200: #e5e5e5;
+  --slate-300: #d4d4d4;
+  --slate-400: #a3a3a3;
+  --slate-500: #737373;
+  --slate-600: #525252;
+  --slate-700: #404040;
+  --slate-800: #262626;
+  --slate-900: #171717;
+  --zk-surface: var(--m-card);
+}
+
+html.dark {
+  color-scheme: dark;
+  --slate-50: #0a0a0a;
+  --slate-100: #262626;
+  --slate-200: #262626;
+  --slate-300: #404040;
+  --slate-400: #737373;
+  --slate-500: #a3a3a3;
+  --slate-600: #d4d4d4;
+  --slate-700: #e5e5e5;
+  --slate-800: #f5f5f5;
+  --slate-900: #fafafa;
+  --zk-surface: #171717;
+  --m-background: #0a0a0a;
+  --m-card: #171717;
+  --m-primary: #ededed;
+  --m-primary-foreground: #0a0a0a;
+  --m-border: #2a2a2a;
+}
+
+/* ---------- dark surfaces: cards, overlays, menus get the raised card tone ---------- */
+html.dark .zk-pop,
+html.dark .zk-menu,
+html.dark .zk-select-list,
+html.dark .zk-slash,
+html.dark .zk-hovercard,
+html.dark .zk-dialog-panel,
+html.dark .zk-sheet-panel {
+  background: var(--m-card);
+  border: 1px solid var(--m-border);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .6);
+}
+
+/* ---------- form controls: explicit surfaces, no UA grays ---------- */
+html.dark input:not([type=hidden]):not([type=checkbox]):not([type=radio]),
+html.dark textarea,
+html.dark select {
+  background-color: rgba(255, 255, 255, .03);
+  color: #fafafa;
+  border-color: #262626;
+}
+html.dark .zk-otp input:focus,
+html.dark input:focus,
+html.dark textarea:focus {
+  border-color: #525252;
+}
+
+/* ---------- inverted (light) controls: text flips to dark ---------- */
+html.dark .zk-btn-default,
+html.dark .zk-checkbox[data-checked=true],
+html.dark .zk-toggle[data-pressed=true],
+html.dark .zk-page-btn[data-active=true],
+html.dark [data-day].bg-slate-900 {
+  color: #0a0a0a;
+}
+html.dark .zk-switch[data-checked=true] span {
+  background: #0a0a0a;
+}
+
+/* ---------- toasts keep a dark panel by design ---------- */
+html.dark .zk-toast {
+  background: #262626;
+  color: #fafafa;
+  border: 1px solid #404040;
+}
+
+/* ---------- hovers must be visible on raised surfaces ---------- */
+html.dark .zk-menu-item:hover,
+html.dark .zk-select-option:hover,
+html.dark .zk-select-option[data-selected=true],
+html.dark .zk-command-item:hover,
+html.dark .zk-btn-ghost:hover,
+html.dark .zk-btn-outline:hover,
+html.dark .zk-btn-secondary:hover,
+html.dark .zk-icon-btn:hover,
+html.dark .zk-toggle:hover,
+html.dark .zk-tab:hover {
+  background-color: #2e2e2e;
+}
+html.dark .hover\:bg-slate-100:hover,
+html.dark .hover\:bg-slate-50:hover {
+  background-color: #2e2e2e;
+}
+html.dark .zk-table tbody tr:hover {
+  background: #202020;
+}
+
+/* ---------- calendar + nav chips ---------- */
+html.dark .zk-breadcrumb a { color: #a3a3a3; }
+html.dark .zk-breadcrumb [data-current] { color: #fafafa; }
+html.dark .zk-nav a { color: #a3a3a3; }
+html.dark .zk-nav a[data-active] { color: #fafafa; }
+
+html.dark .zk-codeblock {
+  border-color: var(--m-border);
+}
+
+/* Sharp & flat: kill every corner (Monial --radius: 0). Elements that are
+   round by design (avatars, switches, radios, badges, thumbs) are re-rounded
+   after — mirroring shadcn, where only --radius-driven corners go sharp. */
+
+/* 1) strip radii from utility classes (html prefix outranks styles.css) */
+html .rounded,
+html .rounded-md,
+html .rounded-lg,
+html .rounded-xl,
+html .rounded-t-lg,
+html .rounded-b-lg,
+html .rounded-t-xl,
+html .rounded-2xl,
+html .rounded-3xl {
+  border-radius: 0;
+}
+
+/* 2) strip radii from zipper::ui kit classes */
+html .zk-btn,
+html .zk-btn-group > *,
+html .zk-icon-btn,
+html .zk-textarea,
+html .zk-input-group input,
+html .zk-input-group .zk-ig-addon,
+html .zk-otp input,
+html .zk-page-btn,
+html .zk-alert,
+html .zk-item,
+html .zk-item-media,
+html .zk-empty,
+html .zk-table,
+html .zk-codeblock,
+html .zk-codeblock pre,
+html .zk-pop,
+html .zk-menu,
+html .zk-menu-item,
+html .zk-select-list,
+html .zk-select-option,
+html .zk-command-item,
+html .zk-slash,
+html .zk-slash-item,
+html .zk-tooltip,
+html .zk-hovercard,
+html .zk-dialog-panel,
+html .zk-sheet-panel,
+html .zk-toast,
+html .zk-progress,
+html .zk-slider-track,
+html .zk-slider-fill,
+html .zk-checkbox,
+html .zk-acc-panel,
+html .zk-tab,
+html .zk-aspect,
+html .zk-msg-bubble,
+html .zk-flow-node,
+html .zk-flow-controls button,
+html .zk-carousel,
+html .zk-carousel-btn,
+html .zk-skeleton,
+html .zk-blocks,
+html .zk-slash-ico {
+  border-radius: 0;
+}
+
+/* 3) re-round the round-by-design bits (later + higher specificity) */
+html .rounded-full,
+html .zk-avatar,
+html .zk-switch,
+html .zk-switch span,
+html .zk-radio,
+html .zk-radio span,
+html .zk-slider-thumb,
+html .zk-progress,
+html .zk-progress > div,
+html .zk-carousel-btn,
+html .zk-codeblock-head i {
+  border-radius: 9999px;
+}
+
+/* Monial-style popover/popover borders in dark mode stay hairline-soft */
+html.dark .zk-pop,
+html.dark .zk-menu,
+html.dark .zk-select-list,
+html.dark .zk-dialog-panel,
+html.dark .zk-sheet-panel,
+html.dark .zk-hovercard {
+  border-color: var(--m-border);
+  background: var(--m-card);
+}
+
+html.dark .zk-table tbody tr:hover {
+  background: color-mix(in oklab, #ae35ff 7%, transparent);
+}
+
+/* Code blocks stay dark by design (Monial .mdc-code), both modes */
+html .zk-codeblock,
+html .zk-codeblock pre {
+  background: #0a0a0a;
+  border-color: #262626;
+}
+html .zk-codeblock pre {
+  color: #e5e5e5;
+}
+html .zk-codeblock-head {
+  background: #0a0a0a;
+  border-bottom: 1px solid #262626;
+}
+
+/* "me" message bubble follows primary (inverted in dark) so text stays
+   readable; zk-msg uses --slate-900 bg + #fff text in light */
+html.dark .zk-msg[data-role=me] .zk-msg-bubble {
+  background: var(--m-primary);
+  color: var(--m-primary-foreground);
+}
